@@ -1,0 +1,151 @@
+Example SQL queries and their real outputs (data/supermarket.db)
+================================================================
+
+Q1. Table sizes
+---------------
+members | items | baskets | basket_lines
+3898 | 167 | 14963 | 38006
+
+Q2. Top 10 items by units purchased
+-----------------------------------
+item_name | units | baskets
+whole milk | 2502 | 2363
+other vegetables | 1898 | 1827
+rolls/buns | 1716 | 1646
+soda | 1514 | 1453
+yogurt | 1334 | 1285
+root vegetables | 1071 | 1041
+tropical fruit | 1032 | 1014
+bottled water | 933 | 908
+sausage | 924 | 903
+citrus fruit | 812 | 795
+
+Q3. Least purchased items
+-------------------------
+item_name | units
+kitchen utensil | 1
+preservation products | 1
+baby cosmetics | 3
+bags | 4
+frozen chicken | 5
+make up remover | 5
+rubbing alcohol | 5
+toilet cleaner | 5
+salad dressing | 6
+whisky | 8
+
+Q4. Most active members (number of baskets)
+-------------------------------------------
+member_id | baskets
+1379 | 11
+2193 | 11
+2271 | 11
+3737 | 11
+4338 | 11
+1052 | 10
+1275 | 10
+1410 | 10
+1574 | 10
+1793 | 10
+
+Q5. Search by member: all baskets for member 1808
+-------------------------------------------------
+transaction_id | purchase_date | items
+2985 | 2014-11-29 | meat, whole milk
+2986 | 2014-12-15 | citrus fruit, napkins, sugar
+2987 | 2015-02-04 | long life bakery product, semi-finished bread
+2988 | 2015-07-21 | candy, rolls/buns, tropical fruit
+
+Q6. Search by date range: baskets during December 2015
+------------------------------------------------------
+baskets
+539
+
+Q7. Monthly basket activity
+---------------------------
+month | baskets
+2014-01 | 665
+2014-02 | 623
+2014-03 | 608
+2014-04 | 678
+2014-05 | 711
+2014-06 | 674
+2014-07 | 680
+2014-08 | 690
+2014-09 | 651
+2014-10 | 697
+2014-11 | 647
+2014-12 | 657
+2015-01 | 622
+2015-02 | 546
+2015-03 | 573
+2015-04 | 566
+2015-05 | 617
+2015-06 | 579
+2015-07 | 578
+2015-08 | 640
+2015-09 | 549
+2015-10 | 569
+2015-11 | 604
+2015-12 | 539
+
+Q8. Basket size distribution (different items per basket)
+---------------------------------------------------------
+basket_size | baskets
+1 | 205
+2 | 10012
+3 | 2727
+4 | 1273
+5 | 338
+6 | 179
+7 | 113
+8 | 96
+9 | 19
+10 | 1
+
+Q9. Filter by basket size: baskets with 6 or more different items
+-----------------------------------------------------------------
+transaction_id | different_items
+2869 | 10
+1058 | 9
+1335 | 9
+2463 | 9
+2779 | 9
+
+Q10. Common item combinations (self-join): pairs bought together most often
+---------------------------------------------------------------------------
+item_a | item_b | baskets_together
+other vegetables | whole milk | 222
+rolls/buns | whole milk | 209
+soda | whole milk | 174
+whole milk | yogurt | 167
+other vegetables | rolls/buns | 158
+other vegetables | soda | 145
+sausage | whole milk | 134
+tropical fruit | whole milk | 123
+other vegetables | yogurt | 121
+rolls/buns | soda | 121
+
+Q11. "Customers who bought whole milk also bought ..."
+------------------------------------------------------
+item_name | baskets_together
+other vegetables | 222
+rolls/buns | 209
+soda | 174
+yogurt | 167
+sausage | 134
+
+Q12. Repeat purchasers: members with baskets on 5 or more different days
+------------------------------------------------------------------------
+repeat_members
+1282
+
+Q13. Index check: the member lookup uses an index (no full table scan)
+--------------------------------------------------------------------------
+id | parent | notused | detail
+2 | 0 | 0 | SEARCH transactions USING COVERING INDEX sqlite_autoindex_transactions_1 (member_id=?)
+
+Q14. CRUD examples (wrapped in a transaction and rolled back so the data stays unchanged)
+-----------------------------------------------------------------------------------------
+rows after update: [(14964, 165, 3)]
+(rolled back; data unchanged - verified: member 99999 not present afterwards)

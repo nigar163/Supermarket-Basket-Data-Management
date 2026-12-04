@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+data/cleaned_baskets.csv
+data/Supermarket_dataset_PAI.csv
+data/supermarket.db
+docs/Reflective_Report_long_original.md
+outputs/activity.log
+outputs/filtered_baskets.csv
+project_dashboard_executed.ipynb

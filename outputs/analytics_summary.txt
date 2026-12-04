@@ -1,0 +1,11 @@
+Supermarket basket analysis - summary
+
+Total records: 38006
+Total baskets: 14963
+Active members: 3898
+Distinct items sold: 167
+Total units: 38765
+First purchase: 2014-01-01
+Last purchase: 2015-12-30
+Avg items per basket: 2.54
+Avg units per basket: 2.59

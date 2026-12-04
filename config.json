@@ -1,0 +1,10 @@
+{
+  "raw_csv": "data/Supermarket_dataset_PAI.csv",
+  "cleaned_csv": "data/cleaned_baskets.csv",
+  "database": "data/supermarket.db",
+  "outputs_dir": "outputs",
+  "log_file": "outputs/activity.log",
+  "date_format": "%d-%m-%Y",
+  "search_limit": 20,
+  "required_columns": ["Member_number", "Date", "itemDescription"]
+}
