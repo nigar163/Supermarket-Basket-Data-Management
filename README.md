@@ -17,7 +17,8 @@ Artificial Intelligence (WM9QF-15) individual assessment.
 ## Installation
 
 1. Put the project folder anywhere, e.g. `C:\Users\shanta\Documents\files`.
-2. Check that `data\Supermarket_dataset_PAI.csv` exists (the original dataset).
+2. Obtain the original assessment dataset separately (it is excluded from Git) and place
+   it at `data\Supermarket_dataset_PAI.csv`.
 3. Open a terminal in the project folder (Command Prompt, PowerShell or VS Code terminal).
 
 ## Running
