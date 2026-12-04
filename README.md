@@ -10,9 +10,8 @@ Artificial Intelligence (WM9QF-15) individual assessment.
 ## Requirements
 
 * Python 3.9 or newer (developed and tested on 3.12)
-* **No third-party packages.** Everything uses the standard library (`csv`, `sqlite3`,
-  `heapq`, `logging`, `unittest`, `argparse`), so there is nothing to `pip install`.
-  Charts are drawn as SVG files and opened in any web browser.
+* The application uses the Python standard library, including Tkinter for its desktop
+  dashboard. Tkinter is included with most Windows Python installations.
 
 ## Installation
 
@@ -32,6 +31,19 @@ python main.py --pipeline   # only run load -> clean -> store and print the clea
 
 On first run the program loads the CSV, cleans it, writes `data/cleaned_baskets.csv`, and
 builds `data/supermarket.db`. Later runs reuse the database.
+
+### Desktop dashboard
+
+Double-click `launch_dashboard.bat` or start it from the project folder:
+
+```
+python desktop_app.py
+```
+
+The dashboard opens in its own desktop window (no browser or extra packages required).
+It includes summary cards, charts, related-product insights, CSV exports, and a paged view
+of cleaned records. The dashboard reads the database without changing it; if the database
+is not ready yet, it prepares it from the source CSV on startup.
 
 ### Menu options
 
@@ -69,6 +81,8 @@ the read-only SQL console and the menu itself (driven with scripted input).
 
 ```
 main.py                  entry point (wires the classes together, command-line options)
+desktop_app.py           native desktop dashboard for analytics and cleaned records
+launch_dashboard.bat     Windows double-click launcher for the desktop dashboard
 config.json              file paths, date format, required columns, search limit
 src/
   data_loader.py         DataLoader: reads the CSV, checks required columns
